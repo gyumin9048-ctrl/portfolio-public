@@ -917,32 +917,7 @@ html.desktop-view,html.desktop-view body{min-width:1280px!important}
 #pdf-export .pdf-archive .card-foot .micro{position:static!important;transform:none!important;min-width:0!important;flex:1!important;text-align:left!important;font-size:10px!important}
 #pdf-export .pdf-archive .card-foot .text-btn{position:static!important;white-space:nowrap!important;font-size:10px!important}
 #pdf-export .pdf-card-link{overflow:hidden!important}
-}</style><style id="pdf-introduction-only">
-@media print{
- #pdf-export .pdf-intro{display:flex!important;flex-direction:column;height:245mm;overflow:hidden;color:#293431!important;break-after:page}
- #pdf-export .pdf-intro-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9e1d9;padding:4px 0 13px;font-size:11px;color:#293431}
- #pdf-export .pdf-intro-head span{font-size:9px;color:#748179;letter-spacing:.04em}
- #pdf-export .pdf-intro-lead{border-bottom:1px solid #d9e1d9;padding:29px 0 23px}
- #pdf-export .pdf-intro-lead small{font-size:9px;color:#426b51;font-weight:700;letter-spacing:.04em}
- #pdf-export .pdf-intro-lead h1{font-size:33px;line-height:1.42;letter-spacing:-.035em;margin:20px 0 13px}
- #pdf-export .pdf-intro-lead p{font-size:11px;line-height:1.8;margin:0;color:#68736c}
- #pdf-export .pdf-intro-section{padding-top:21px}
- #pdf-export .pdf-intro-section h2{font-size:15px!important;margin:0 0 14px!important}
- #pdf-export .pdf-intro-row{display:flex;gap:24px;border-bottom:1px solid #d9e1d9;padding:7px 0 12px}
- #pdf-export .pdf-intro-row>b{font-size:11px;color:#426b51}
- #pdf-export .pdf-intro-row strong{font-size:11px;display:block}
- #pdf-export .pdf-intro-row small{font-size:9px;display:block;margin-top:4px;color:#68736c}
- #pdf-export .pdf-intro-work{padding-top:21px}
- #pdf-export .pdf-intro-line{display:flex;align-items:center;border-bottom:1px solid #d9e1d9;padding:9px 0;font-size:10px}
- #pdf-export .pdf-intro-line b{min-width:97px;color:#426b51}
- #pdf-export .pdf-intro-awards{padding-top:21px}
- #pdf-export .pdf-intro-awards p{font-size:9px;margin:0 0 8px}
- #pdf-export .pdf-intro-awards b{display:inline-block;min-width:46px;color:#426b51}
- #pdf-export .pdf-intro footer{margin-top:auto;border-top:1px solid #d9e1d9;padding-top:11px;font-size:9px;color:#748179}
- #pdf-export .pdf-intro footer span{float:right}
-}
-</style>
-</head>
+}</style></head>
 <body>
 <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg">
 <symbol id="ic-grid" viewbox="0 0 24 24"><rect fill="none" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" width="7" x="3" y="3"></rect><rect fill="none" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" width="7" x="14" y="3"></rect><rect fill="none" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" width="7" x="3" y="14"></rect><rect fill="none" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" width="7" x="14" y="14"></rect></symbol>
@@ -1653,34 +1628,6 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-career-all]'))o
 function prepareWebPrint(){
  document.getElementById('pdf-export')?.remove();
  const root=document.createElement('main');root.id='pdf-export';
-
- const intro=document.createElement('section');intro.className='pdf-page pdf-intro';
- intro.innerHTML=`
- <header class="pdf-intro-head"><b>서민규 / 새야</b><span>PORTFOLIO  ·  2026</span></header>
- <div class="pdf-intro-lead">
-  <small>GAME NARRATIVE  /  QUEST DESIGN</small>
-  <h1>이야기를 쓰고,<br/>선택과 동선으로 구현합니다.</h1>
-  <p>출시 게임의 시나리오부터 장편 웹소설, 퀘스트와 탐색 구조까지.<br/>작품 속 의도를 실제 플레이 경험으로 연결해 온 작업을 모았습니다.</p>
- </div>
- <section class="pdf-intro-section">
-  <h2>이 문서의 구성</h2>
-  <div class="pdf-intro-row"><b>01</b><div><strong>프로젝트 카드</strong><small>작업별 역할과 결과를 살펴보고 상세 기획서로 이동</small></div></div>
-  <div class="pdf-intro-row"><b>02</b><div><strong>자기소개서</strong><small>시나리오와 게임 기획을 연결해 온 경험과 방향</small></div></div>
- </section>
- <section class="pdf-intro-section pdf-intro-work">
-  <h2>작업의 세 축</h2>
-  <div class="pdf-intro-line"><b>시나리오</b><span>별에게 소원을 · 방구석 고양이</span></div>
-  <div class="pdf-intro-line"><b>장편 서사</b><span>빌런이 저격을 너무 잘함 · 100화 이상</span></div>
-  <div class="pdf-intro-line"><b>플레이 설계</b><span>The Glitch · 냥냥 서바이벌 · 커튼콜</span></div>
- </section>
- <section class="pdf-intro-section pdf-intro-awards">
-  <h2>수상·입선</h2>
-  <p><b>2025</b>스토브인디어워드 TOP 10</p>
-  <p><b>2023</b>카카오페이지 × 검은사막 웹소설 공모전 입선</p>
-  <p><b>2022</b>라이크노벨 단편 투고 백일장 입상</p>
- </section>
- <footer>서민규 · 시나리오 라이터 / 퀘스트 디자이너 <span>01</span></footer>`;
- root.append(intro);
  const projects=state.projects.filter(x=>x.public!==false).sort(recentFirst);
  const base='https://gyumin9048-ctrl.github.io/portfolio-public/';
  for(let i=0;i<projects.length;i+=4){
