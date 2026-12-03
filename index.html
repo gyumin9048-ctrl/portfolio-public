@@ -917,7 +917,35 @@ html.desktop-view,html.desktop-view body{min-width:1280px!important}
 #pdf-export .pdf-archive .card-foot .micro{position:static!important;transform:none!important;min-width:0!important;flex:1!important;text-align:left!important;font-size:10px!important}
 #pdf-export .pdf-archive .card-foot .text-btn{position:static!important;white-space:nowrap!important;font-size:10px!important}
 #pdf-export .pdf-card-link{overflow:hidden!important}
-}</style></head>
+}</style><style id="pdf-introduction-only">
+@media print{
+ #pdf-export .pdf-intro{display:grid!important;grid-template-columns:165px 1fr;gap:18px;height:245mm;overflow:hidden;color:#222a37!important;break-after:page}
+ #pdf-export .pdf-intro-side{background:#1b2230!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:30px 18px;display:flex;flex-direction:column}
+ #pdf-export .pdf-intro-side>small{color:#b6c1d1;font-size:9px;letter-spacing:.12em;border-bottom:2px solid #7492c2;padding-bottom:14px}
+ #pdf-export .pdf-intro-name{font-size:27px;line-height:1.25;font-weight:700;margin-top:62px}
+ #pdf-export .pdf-intro-side p{font-size:11px;line-height:1.8;color:#dce4ef;margin:16px 0}
+ #pdf-export .pdf-intro-side strong{font-size:14px;line-height:1.5;margin-top:92px}
+ #pdf-export .pdf-intro-side-foot{font-size:9px;color:#b4becc;margin-top:auto;line-height:1.7}
+ #pdf-export .pdf-intro-main{min-width:0;padding:18px 0 0;display:flex;flex-direction:column}
+ #pdf-export .pdf-intro-eyebrow{font-size:8px;color:#607fb4;font-weight:700;letter-spacing:.06em}
+ #pdf-export .pdf-intro-main h1{font-size:25px;line-height:1.35;margin:12px 0 11px}
+ #pdf-export .pdf-intro-deck{font-size:11px;color:#606b7c;line-height:1.7;margin:0 0 21px}
+ #pdf-export .pdf-intro-features{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ #pdf-export .pdf-intro-features article{min-width:0;min-height:92px;padding:10px 8px;border:1px solid #e1e7ef;border-top:3px solid #7292c0;background:#f8fafd!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #pdf-export .pdf-intro-features article:nth-child(2){border-top-color:#62a5d5}#pdf-export .pdf-intro-features article:nth-child(3){border-top-color:#62af92}
+ #pdf-export .pdf-intro-features b{font-size:9px;white-space:nowrap}#pdf-export .pdf-intro-features p{font-size:8px;color:#667085;line-height:1.6;margin:12px 0 0}
+ #pdf-export .pdf-intro-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:19px 0 22px;padding:11px 12px;background:#f3f6fb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #pdf-export .pdf-intro-stats span{display:flex;flex-direction:column}#pdf-export .pdf-intro-stats b{font-size:15px}#pdf-export .pdf-intro-stats small{font-size:8px;color:#657081}
+ #pdf-export .pdf-intro-main h2{font-size:12px!important;margin:8px 0 9px!important}
+ #pdf-export .pdf-intro-rows p{border-top:1px solid #e1e7ef;padding:8px 0;font-size:9px;color:#667085;margin:0}
+ #pdf-export .pdf-intro-rows b{display:block;color:#222a37;font-size:9px}
+ #pdf-export .pdf-intro-awards p{font-size:9px;margin:0;padding:6px 0;border-top:1px solid #e1e7ef}
+ #pdf-export .pdf-intro-awards b{display:inline-block;min-width:38px;color:#607fb4}
+ #pdf-export .pdf-intro-main footer{margin-top:auto;border-top:1px solid #d9dfe8;padding-top:7px;font-size:8px;color:#667085}
+ #pdf-export .pdf-intro-main footer span{float:right}
+}
+</style>
+</head>
 <body>
 <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg">
 <symbol id="ic-grid" viewbox="0 0 24 24"><rect fill="none" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" width="7" x="3" y="3"></rect><rect fill="none" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" width="7" x="14" y="3"></rect><rect fill="none" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" width="7" x="3" y="14"></rect><rect fill="none" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8" width="7" x="14" y="14"></rect></symbol>
@@ -1628,6 +1656,31 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-career-all]'))o
 function prepareWebPrint(){
  document.getElementById('pdf-export')?.remove();
  const root=document.createElement('main');root.id='pdf-export';
+ const intro=document.createElement('section');intro.className='pdf-page pdf-intro';
+ intro.innerHTML=`
+ <aside class="pdf-intro-side">
+  <small>SEO MIN GYU</small><div class="pdf-intro-name">서민규<br/>새야</div>
+  <p>시나리오 라이터<br/>퀘스트 디자이너</p>
+  <strong>이야기를 플레이로<br/>연결합니다.</strong>
+  <span class="pdf-intro-side-foot">게임 시나리오 · 퀘스트<br/>웹소설 · 인게임 스크립트</span>
+ </aside>
+ <div class="pdf-intro-main">
+  <small class="pdf-intro-eyebrow">PORTFOLIO INTRODUCTION</small>
+  <h1>이 포트폴리오에서<br/>보여드릴 작업</h1>
+  <p class="pdf-intro-deck">캐릭터와 사건을 쓰고, 선택·대사·연출을<br/>플레이 흐름에 맞춰 구성해 온 과정입니다.</p>
+  <div class="pdf-intro-features">
+   <article><b>01 &nbsp;이야기 구성</b><p>장편 웹소설 연재와<br/>게임 시나리오 집필</p></article>
+   <article><b>02 &nbsp;게임 적용</b><p>선택지·엔딩 분기,<br/>보이스·연출 데이터</p></article>
+   <article><b>03 &nbsp;플레이 설계</b><p>퀘스트 동선과<br/>탐색 구조 기획</p></article>
+  </div>
+  <div class="pdf-intro-stats"><span><b>100+</b><small>웹소설 연재 회차</small></span><span><b>5</b><small>방구석 고양이 엔딩</small></span><span><b>3</b><small>수상·입선</small></span></div>
+  <h2>주요 작업 경험</h2>
+  <div class="pdf-intro-rows"><p><b>게임 시나리오</b>별에게 소원을 · 방구석 고양이</p><p><b>장편 연재</b>빌런이 저격을 너무 잘함 · 100화 이상</p><p><b>기획 및 제작</b>The Glitch · 냥냥 서바이벌 · 커튼콜</p></div>
+  <h2>수상·입선</h2>
+  <div class="pdf-intro-awards"><p><b>2025</b>스토브인디어워드 TOP 10</p><p><b>2023</b>카카오페이지 × 검은사막 웹소설 공모전 입선</p><p><b>2022</b>라이크노벨 단편 투고 백일장 입상</p></div>
+  <footer>서민규 / 새야 <span>01</span></footer>
+ </div>`;
+ root.append(intro);
  const projects=state.projects.filter(x=>x.public!==false).sort(recentFirst);
  const base='https://gyumin9048-ctrl.github.io/portfolio-public/';
  for(let i=0;i<projects.length;i+=4){
